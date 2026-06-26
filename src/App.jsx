@@ -513,7 +513,7 @@ const CTASection = () => {
 
   const handleWhatsApp = (e) => {
     e.preventDefault();
-    const phoneNumber = "6281231569829"; 
+    const phoneNumber = "6285233294617"; 
     
     const text = `Halo Tim Trisula Energy,%0A%0ASaya ingin konsultasi mengenai implementasi CNG.%0A%0A*Data Perusahaan:*%0A- Nama: ${formData.perusahaan}%0A- Jenis Usaha: ${formData.jenis}%0A- Kota: ${formData.kota}%0A- WhatsApp: ${formData.wa}%0A- Pemakaian LPG: ${formData.lpg} KG/Bulan%0A%0AMohon informasi lebih lanjut.`;
     
@@ -696,7 +696,7 @@ const Footer = () => (
 
 
 const FloatingWhatsApp = () => {
-  const phoneNumber = "6281231569829"; // Ganti dengan nomor WA Anda
+  const phoneNumber = "6285233294617"; // Ganti dengan nomor WA Anda
   const text = "Halo Tim Trisula Energy, saya ingin konsultasi lebih lanjut mengenai solusi CNG.";
   
   return (
