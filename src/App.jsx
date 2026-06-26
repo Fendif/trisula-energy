@@ -67,16 +67,22 @@ const GlowBackground = () => (
 );
 
 const SectionHeading = ({ title, subtitle, align = 'center' }) => (
-  <div className={`mb-16 ${align === 'center' ? 'text-center' : 'text-left'}`}>
+  <div className={`mb-16 ${align === 'center' ? 'text-center' : 'text-left'} overflow-hidden p-2`}>
     <motion.h2 
-      variants={fadeUp}
+      initial={{ opacity: 0, y: -40 }} // Muncul dari atas ke bawah
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -15% 0px" }} // Menunggu jari bergulir
+      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
       className="text-3xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 tracking-tight"
     >
       {title}
     </motion.h2>
     {subtitle && (
       <motion.p 
-        variants={fadeUp}
+        initial={{ opacity: 0, y: 40 }} // Muncul dari bawah ke atas
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
         className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed"
       >
         {subtitle}
@@ -132,37 +138,66 @@ const Hero = () => {
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
       <GlowBackground />
       <motion.div style={{ y, opacity }} className="container mx-auto px-6 relative z-10 text-center">
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-          className="max-w-4xl mx-auto"
-        >
-          <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-8">
+        <div className="max-w-4xl mx-auto">
+          
+          {/* 1. Kapsul (Muncul dari Atas ke Bawah) */}
+          <motion.div 
+            initial={{ opacity: 0, y: -50 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium mb-8"
+          >
             <Zap size={16} /> Solusi Energi Industri Masa Depan
           </motion.div>
+          
+          {/* 2. Judul (Zoom efek membesar dari tengah) */}
           <motion.h1 
-            variants={fadeUp}
+            initial={{ opacity: 0, scale: 0.85 }} 
+            animate={{ opacity: 1, scale: 1 }} 
+            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
             className="text-5xl md:text-7xl font-bold text-white mb-8 leading-[1.1] tracking-tight"
           >
             Revolusi Energi Industri <br className="hidden md:block"/> 
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400">Lebih Cerdas & Terukur</span>
           </motion.h1>
-          <motion.p variants={fadeUp} className="text-xl text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+          
+          {/* 3. Subjudul (Muncul dari Bawah ke Atas) */}
+          <motion.p 
+            initial={{ opacity: 0, y: 50 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+            className="text-xl text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed"
+          >
             Turunkan biaya operasional gas hingga 30% dengan solusi Compressed Natural Gas (CNG) yang lebih stabil, dapat dipantau, dan berkelanjutan untuk bisnis Anda.
           </motion.p>
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button onClick={() => document.getElementById('kalkulator')?.scrollIntoView({ behavior: 'smooth' })} className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:shadow-[0_0_30px_rgba(6,182,212,0.3)] transition-all flex items-center justify-center gap-2">
+          
+          {/* Grup Tombol */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 overflow-hidden p-4">
+            {/* 4. Tombol Kiri (Dari Kiri ke Kanan) */}
+            <motion.button 
+              initial={{ opacity: 0, x: -60 }} 
+              animate={{ opacity: 1, x: 0 }} 
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.7 }}
+              onClick={() => document.getElementById('kalkulator')?.scrollIntoView({ behavior: 'smooth' })} 
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:shadow-[0_0_30px_rgba(6,182,212,0.3)] transition-all flex items-center justify-center gap-2"
+            >
               Hitung Penghematan
-            </button>
-            <button onClick={() => document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth' })} className="w-full sm:w-auto px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+            </motion.button>
+            
+            {/* 5. Tombol Kanan (Dari Kanan ke Kiri) */}
+            <motion.button 
+              initial={{ opacity: 0, x: 60 }} 
+              animate={{ opacity: 1, x: 0 }} 
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
+              onClick={() => document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth' })} 
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-all flex items-center justify-center gap-2"
+            >
               Jadwalkan Survey
-            </button>
-          </motion.div>
-        </motion.div>
+            </motion.button>
+          </div>
+        </div>
       </motion.div>
       
-      {/* Bottom gradient fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#061321] to-transparent z-10" />
     </section>
   );
@@ -177,18 +212,13 @@ const ProblemSection = () => {
   ];
 
   return (
-    <section className="py-12 md:py-24 relative z-20">
+    <section className="py-12 md:py-24 relative z-20 overflow-hidden">
       <div className="container mx-auto px-6">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} 
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }} 
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <SectionHeading 
-            title="Biaya LPG Terasa Membebani?"
-            subtitle="Untuk bisnis yang mengandalkan stabilitas proses produksi harian, ketidakpastian energi bukan sekadar masalah operasional—melainkan kerugian finansial."
-          />
-        </motion.div>
+        {/* 6 & 7. Section Heading langsung memanggil animasinya secara independen */}
+        <SectionHeading 
+          title="Biaya LPG Terasa Membebani?"
+          subtitle="Untuk bisnis yang mengandalkan stabilitas proses produksi harian, ketidakpastian energi bukan sekadar masalah operasional—melainkan kerugian finansial."
+        />
         
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-6 mt-10 md:mt-16">
           {problems.map((prob, i) => (
@@ -196,7 +226,7 @@ const ProblemSection = () => {
               key={i} 
               initial={{ opacity: 0, y: 50 }} 
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -15% 0px" }} // Rahasia pemicu individual saat di-scroll
+              viewport={{ once: true, margin: "0px 0px -15% 0px" }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.15 }}
             >
               <GlassCard className="h-full border-red-500/10 hover:border-red-500/30 hover:-translate-y-2 transition-transform duration-500">
