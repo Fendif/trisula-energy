@@ -177,37 +177,38 @@ const ProblemSection = () => {
   ];
 
   return (
-    <section className="py-24 relative z-20">
+    <section className="py-12 md:py-24 relative z-20">
       <div className="container mx-auto px-6">
         <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
+          initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} 
+          viewport={{ once: true, margin: "0px 0px -10% 0px" }} 
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         >
           <SectionHeading 
             title="Biaya LPG Terasa Membebani?"
             subtitle="Untuk bisnis yang mengandalkan stabilitas proses produksi harian, ketidakpastian energi bukan sekadar masalah operasional—melainkan kerugian finansial."
           />
-          
-          <div className="grid md:grid-cols-3 gap-6 mt-16">
-            {problems.map((prob, i) => (
-              <motion.div 
-                key={i} 
-                // Logika: Kiri dari kiri, tengah dari bawah, kanan dari kanan!
-                variants={i === 0 ? fadeLeft : i === 1 ? fadeUp : fadeRight}
-              >
-                <GlassCard className="h-full border-red-500/10 hover:border-red-500/30 hover:-translate-y-2 transition-transform duration-500">
-                  <div className="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center text-red-400 mb-6">
-                    {prob.icon}
-                  </div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{prob.title}</h3>
-                  <p className="text-slate-400">{prob.desc}</p>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
         </motion.div>
+        
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-6 mt-10 md:mt-16">
+          {problems.map((prob, i) => (
+            <motion.div 
+              key={i} 
+              initial={{ opacity: 0, y: 50 }} 
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -15% 0px" }} // Rahasia pemicu individual saat di-scroll
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.15 }}
+            >
+              <GlassCard className="h-full border-red-500/10 hover:border-red-500/30 hover:-translate-y-2 transition-transform duration-500">
+                <div className="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center text-red-400 mb-6">
+                  {prob.icon}
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-3">{prob.title}</h3>
+                <p className="text-slate-400">{prob.desc}</p>
+              </GlassCard>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -222,47 +223,43 @@ const BenefitsSection = () => {
   ];
 
   return (
-    <section className="py-24 relative z-20 bg-white/[0.01] overflow-hidden">
+    <section className="py-12 md:py-24 relative z-20 bg-white/[0.01] overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Teks meluncur masuk dari Kiri */}
+        <div className="grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
           <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
+            initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <motion.div variants={fadeLeft} className="text-[#D4AF37] font-medium tracking-wider text-sm uppercase mb-4">Transformasi Energi</motion.div>
-            <motion.h2 variants={fadeLeft} className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            <div className="text-[#D4AF37] font-medium tracking-wider text-sm uppercase mb-4">Transformasi Energi</div>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Standar Baru untuk <br/><span className="text-cyan-400">Efisiensi Industri</span>
-            </motion.h2>
-            <motion.p variants={fadeLeft} className="text-slate-400 text-lg mb-8 leading-relaxed">
+            </h2>
+            <p className="text-slate-400 text-lg mb-8 leading-relaxed">
               PT Trisula Energy Sriwijaya menghadirkan ekosistem energi komprehensif. Kami tidak hanya menyuplai gas, tetapi memastikan operasional Anda berjalan lebih pintar dan berkelanjutan.
-            </motion.p>
+            </p>
             
-            <div className="grid sm:grid-cols-2 gap-6 mt-12">
+            <div className="grid sm:grid-cols-2 gap-6 mt-10 md:mt-12">
               {benefits.slice(0,2).map((item, i) => (
-                <motion.div key={i} variants={fadeLeft} className="flex gap-4 group">
+                <div key={i} className="flex gap-4 group">
                   <div className="text-cyan-400 mt-1 group-hover:scale-125 transition-transform duration-300">{item.icon}</div>
                   <div>
                     <h4 className="text-white font-semibold mb-2">{item.title}</h4>
                     <p className="text-slate-400 text-sm">{item.desc}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </motion.div>
           
-          {/* Kartu meluncur masuk dari Kanan */}
-          <motion.div 
-            className="grid gap-6"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-          >
+          <div className="grid gap-5 md:gap-6 mt-6 lg:mt-0">
              {benefits.slice(2,4).map((item, i) => (
-                <motion.div key={i} variants={fadeRight}>
+                <motion.div 
+                  key={i} 
+                  initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.15 }}
+                >
                   <GlassCard className="hover:scale-[1.02] transition-transform duration-500">
                     <div className="flex items-start gap-5">
                       <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0">
@@ -277,7 +274,12 @@ const BenefitsSection = () => {
                 </motion.div>
               ))}
               
-              <motion.div variants={fadeRight} className="relative h-48 rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-r from-blue-900/40 to-[#061321] flex items-center justify-center p-6 group cursor-pointer hover:shadow-[0_0_40px_rgba(6,182,212,0.2)] transition-shadow duration-500">
+              <motion.div 
+                initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+                className="relative h-48 rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-r from-blue-900/40 to-[#061321] flex items-center justify-center p-6 group cursor-pointer hover:shadow-[0_0_40px_rgba(6,182,212,0.2)] transition-shadow duration-500"
+              >
                 <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxwYXRoIGQ9Ik0wIDBoNDB2NDBIMHoiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTAgMjAuNWMxMy41IDAgMTMuNS0xMy41IDI3LTEzLjVTNDAuNSAyMC41IDU0IDIwLjUiIHN0cm9rZT0icmdiYSgyNTUsIDI1NSwgMjU1LCAwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+Cjwvc3ZnPg==')] opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
                 <div className="relative z-10 text-center">
                   <div className="text-4xl font-bold text-white mb-2 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center gap-1">
@@ -286,13 +288,12 @@ const BenefitsSection = () => {
                   <div className="text-sm text-slate-400 font-medium group-hover:text-cyan-300 transition-colors">Potensi Penghematan Maksimal</div>
                 </div>
               </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
   );
 };
-
 
 const IndustriesSection = () => {
   const industries = [
@@ -305,33 +306,38 @@ const IndustriesSection = () => {
   ];
 
   return (
-    <section className="py-24 relative z-20">
+    <section className="py-12 md:py-24 relative z-20">
       <div className="container mx-auto px-6">
         <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
+          initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} 
+          viewport={{ once: true, margin: "0px 0px -10% 0px" }} 
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         >
           <SectionHeading 
             title="Solusi Lintas Industri"
             subtitle="Dirancang untuk mendukung berbagai skala operasional yang menuntut keandalan tinggi."
           />
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {industries.map((ind, i) => (
-              <motion.div key={i} variants={scaleUp}>
-                <GlassCard className="h-full flex flex-col items-center text-center group hover:-translate-y-3 transition-transform duration-500">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#1E293B] to-[#0F172A] border border-white/5 flex items-center justify-center text-[#D4AF37] mb-6 shadow-lg group-hover:shadow-[0_0_30px_rgba(212,175,55,0.3)] group-hover:scale-110 transition-all duration-500">
-                    {ind.icon}
-                  </div>
-                  <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-[#D4AF37] transition-colors">{ind.name}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{ind.desc}</p>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
         </motion.div>
+        
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mt-10 md:mt-16">
+          {industries.map((ind, i) => (
+            <motion.div 
+              key={i} 
+              initial={{ opacity: 0, scale: 0.9, y: 40 }} 
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: (i % 3) * 0.1 }}
+            >
+              <GlassCard className="h-full flex flex-col items-center text-center group hover:-translate-y-3 transition-transform duration-500">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#1E293B] to-[#0F172A] border border-white/5 flex items-center justify-center text-[#D4AF37] mb-6 shadow-lg group-hover:shadow-[0_0_30px_rgba(212,175,55,0.3)] group-hover:scale-110 transition-all duration-500">
+                  {ind.icon}
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-[#D4AF37] transition-colors">{ind.name}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{ind.desc}</p>
+              </GlassCard>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -339,9 +345,9 @@ const IndustriesSection = () => {
 
 const CalculatorSection = () => {
   const [lpgUsage, setLpgUsage] = useState(1000); // KG
-  const lpgPricePerKg = 15000; // Asumsi harga per kg (disesuaikan)
+  const lpgPricePerKg = 15000; 
   const currentCost = lpgUsage * lpgPricePerKg;
-  const savingPercentage = 0.3; // 30% saving
+  const savingPercentage = 0.3; 
   const cngCost = currentCost * (1 - savingPercentage);
   const savings = currentCost - cngCost;
 
@@ -350,17 +356,15 @@ const CalculatorSection = () => {
   };
 
   return (
-    <section id="kalkulator" className="py-24 relative z-20">
+    <section id="kalkulator" className="py-12 md:py-24 relative z-20">
       <div className="container mx-auto px-6">
         <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
+          initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -20% 0px" }}
+          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-5xl mx-auto"
         >
           <GlassCard className="p-8 md:p-12 overflow-hidden relative">
-            {/* Background embellishments for calculator */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px]" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/10 rounded-full blur-[80px]" />
             
@@ -424,7 +428,6 @@ const CalculatorSection = () => {
   );
 };
 
-
 const ProcessSection = () => {
   const steps = [
     { icon: <Search size={20} />, title: "Survey Lokasi", desc: "Peninjauan fasilitas dan infrastruktur eksisting tanpa biaya." },
@@ -434,38 +437,42 @@ const ProcessSection = () => {
   ];
 
   return (
-    <section className="py-24 relative z-20">
+    <section className="py-12 md:py-24 relative z-20">
       <div className="container mx-auto px-6">
         <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
+          initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} 
+          viewport={{ once: true, margin: "0px 0px -10% 0px" }} 
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         >
           <SectionHeading 
             title="Proses Implementasi Mulus"
             subtitle="Kami menangani end-to-end, memastikan transisi energi bisnis Anda berjalan tanpa mengganggu operasional harian."
           />
-          
-          <div className="relative mt-16 max-w-4xl mx-auto">
-            {/* Connecting Line */}
-            <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent hidden md:block -translate-y-1/2" />
-            
-            <div className="grid md:grid-cols-4 gap-8">
-              {steps.map((step, i) => (
-                <motion.div key={i} variants={fadeUp} className="relative">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="w-14 h-14 rounded-full bg-[#061321] border-2 border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6 relative z-10 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
-                      {step.icon}
-                    </div>
-                    <h4 className="text-white font-semibold mb-2">{step.title}</h4>
-                    <p className="text-slate-400 text-sm">{step.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
         </motion.div>
+        
+        <div className="relative mt-10 md:mt-16 max-w-4xl mx-auto">
+          <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent hidden md:block -translate-y-1/2" />
+          
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+            {steps.map((step, i) => (
+              <motion.div 
+                key={i} 
+                initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.15 }}
+                className="relative"
+              >
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-14 h-14 rounded-full bg-[#061321] border-2 border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6 relative z-10 shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+                    {step.icon}
+                  </div>
+                  <h4 className="text-white font-semibold mb-2">{step.title}</h4>
+                  <p className="text-slate-400 text-sm">{step.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
