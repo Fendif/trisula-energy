@@ -26,26 +26,26 @@ import {
 
 
 // --- ANIMATION VARIANTS ---
-// Rumus kurva easing Apple-like (sangat smooth di akhir)
-const smoothEase = [0.22, 1, 0.36, 1]; 
+// Kurva Easing Premium (Lebih responsif, ringan, dan super mulus ala Cerapot)
+const smoothEase = [0.16, 1, 0.3, 1]; 
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 60 },
-  visible: { opacity: 1, y: 0, transition: { duration: 1, ease: smoothEase } }
+  hidden: { opacity: 0, y: 30 }, // Jarak diperpendek dari 60 ke 30 agar tidak jitter di HP
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: smoothEase } }
 };
 
 const fadeLeft = {
-  hidden: { opacity: 0, x: -60 },
-  visible: { opacity: 1, x: 0, transition: { duration: 1, ease: smoothEase } }
+  hidden: { opacity: 0, x: -30 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: smoothEase } }
 };
 
 const fadeRight = {
-  hidden: { opacity: 0, x: 60 },
-  visible: { opacity: 1, x: 0, transition: { duration: 1, ease: smoothEase } }
+  hidden: { opacity: 0, x: 30 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: smoothEase } }
 };
 
 const scaleUp = {
-  hidden: { opacity: 0, scale: 0.8, y: 20 },
+  hidden: { opacity: 0.01, scale: 0.95, y: 15 }, // Efek zoom dibuat sangat subtle (halus)
   visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.8, ease: smoothEase } }
 };
 
@@ -53,15 +53,16 @@ const staggerContainer = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.1 }
+    transition: { staggerChildren: 0.1, delayChildren: 0.05 } // Jeda dipercepat agar flow lebih nyambung
   }
 };
 
 // --- HELPER COMPONENTS ---
 const GlowBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-    <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-cyan-500/20 blur-[120px]" />
-    <div className="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-blue-600/10 blur-[150px]" />
+    {/* Menggunakan Radial Gradient CSS murni (Super ringan untuk performa Mobile GPU) */}
+    <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] opacity-40" style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.15) 0%, rgba(6,182,212,0) 70%)' }} />
+    <div className="absolute bottom-[-20%] right-[-10%] w-[80%] h-[80%] opacity-30" style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.15) 0%, rgba(37,99,235,0) 70%)' }} />
   </div>
 );
 
