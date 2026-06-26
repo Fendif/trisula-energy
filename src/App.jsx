@@ -513,7 +513,6 @@ const CTASection = () => {
 
   const handleWhatsApp = (e) => {
     e.preventDefault();
-    // GANTI NOMOR DI BAWAH INI DENGAN NOMOR WA ANDA (Gunakan awalan 62)
     const phoneNumber = "6281231569829"; 
     
     const text = `Halo Tim Trisula Energy,%0A%0ASaya ingin konsultasi mengenai implementasi CNG.%0A%0A*Data Perusahaan:*%0A- Nama: ${formData.perusahaan}%0A- Jenis Usaha: ${formData.jenis}%0A- Kota: ${formData.kota}%0A- WhatsApp: ${formData.wa}%0A- Pemakaian LPG: ${formData.lpg} KG/Bulan%0A%0AMohon informasi lebih lanjut.`;
@@ -522,25 +521,27 @@ const CTASection = () => {
   };
 
   return (
-    <section id="kontak" className="py-24 relative z-20 overflow-hidden">
+    // Jarak dipersempit dengan mengurangi padding atas (pt) dan menambahkan margin negatif (-mt)
+    <section id="kontak" className="pt-4 md:pt-8 pb-24 relative z-20 overflow-hidden -mt-8 md:-mt-16">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#020813]" />
       <div className="container mx-auto px-6 relative z-10">
         <GlassCard className="max-w-6xl mx-auto border-cyan-500/20 bg-gradient-to-br from-white/[0.03] to-cyan-900/10 !p-0">
           <div className="grid lg:grid-cols-2">
-            <div className="p-10 lg:p-16 flex flex-col justify-center">
+            <div className="p-8 lg:p-16 flex flex-col justify-center overflow-hidden">
               <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                initial={{ opacity: 0, x: 60 }} // Bergerak dari Kanan ke Kiri
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -15% 0px" }} // Menunggu jempol menggulir
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight"
               >
                 Mulai Transformasi <br/><span className="text-cyan-400">Energi Anda Hari Ini</span>
               </motion.h2>
               <motion.p 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
+                initial={{ opacity: 0, x: 60 }} // Mengikuti dari Kanan ke Kiri
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
                 className="text-slate-400 text-lg mb-8"
               >
                 Konsultasikan kebutuhan energi gas di bisnis Anda secara GRATIS. Tanpa komitmen di tahap awal. Tim ahli kami siap membantu mengevaluasi kelayakan implementasi.
@@ -550,10 +551,10 @@ const CTASection = () => {
                 {['Survey lokasi gratis', 'Analisis data transparan', 'Proposal teknis & komersial'].map((item, i) => (
                   <motion.li 
                     key={i}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: 60 }} // List juga meluncur dari Kanan secara bergantian
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 + (i * 0.1) }}
+                    viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 + (i * 0.1) }}
                     className="flex items-center gap-3 text-slate-300"
                   >
                     <CheckCircle2 size={18} className="text-[#D4AF37]" /> {item}
@@ -562,7 +563,13 @@ const CTASection = () => {
               </ul>
             </div>
             
-            <div className="bg-[#020813]/60 p-10 lg:p-16 border-l border-white/5 backdrop-blur-xl">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 30 }} // Form-nya perlahan membesar dari bawah agar kontras dengan teks yang dari kanan
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+              className="bg-[#020813]/60 p-8 lg:p-16 border-t lg:border-t-0 lg:border-l border-white/5 backdrop-blur-xl"
+            >
               <form className="space-y-5" onSubmit={handleWhatsApp}>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
@@ -599,7 +606,7 @@ const CTASection = () => {
                 </button>
                 <p className="text-center text-xs text-slate-500 mt-4">Tim kami akan merespon dalam waktu maksimal 24 jam kerja.</p>
               </form>
-            </div>
+            </motion.div>
           </div>
         </GlassCard>
       </div>
