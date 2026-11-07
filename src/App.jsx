@@ -375,10 +375,13 @@ const IndustriesSection = () => {
 
 const CalculatorSection = () => {
   const [lpgUsage, setLpgUsage] = useState(1000); // KG
-  const lpgPricePerKg = 15000; 
+  const lpgPricePerKg = 22000; 
   const currentCost = lpgUsage * lpgPricePerKg;
-  const savingPercentage = 0.3; 
-  const cngCost = currentCost * (1 - savingPercentage);
+  
+  // Perhitungan presisi CNG
+  const cngPricePerSm3 = 16000;
+  const cngUsage = lpgUsage * 1.21; // Konversi: 1 KG LPG = 1.21 Sm3 CNG
+  const cngCost = cngUsage * cngPricePerSm3;
   const savings = currentCost - cngCost;
 
   const formatIDR = (num) => {
@@ -431,13 +434,13 @@ const CalculatorSection = () => {
                 <div className="bg-[#0F172A]/80 border border-white/5 rounded-2xl p-6">
                   <div className="text-slate-400 text-sm mb-2">Estimasi Biaya LPG Saat Ini</div>
                   <div className="text-2xl font-semibold text-white">{formatIDR(currentCost)}</div>
-                  <div className="text-xs text-slate-500 mt-2">Asumsi harga: Rp 15.000/kg</div>
+                  <div className="text-xs text-slate-500 mt-2">Asumsi harga: Rp 22.000/kg</div>
                 </div>
                 
                 <div className="bg-gradient-to-br from-cyan-900/40 to-blue-900/40 border border-cyan-500/30 rounded-2xl p-6 shadow-[0_0_20px_rgba(6,182,212,0.1)]">
                   <div className="text-cyan-200 text-sm mb-2 flex items-center gap-2">Estimasi Biaya CNG <CheckCircle2 size={14} className="text-cyan-400"/></div>
                   <div className="text-2xl font-bold text-white">{formatIDR(cngCost)}</div>
-                  <div className="text-xs text-cyan-400/60 mt-2">Lebih stabil & terukur</div>
+                  <div className="text-xs text-cyan-400/60 mt-2">Asumsi: Rp 16.000/Sm³ (1kg LPG = 1,21m³)</div>
                 </div>
                 
                 <div className="sm:col-span-2 bg-gradient-to-r from-[#D4AF37]/20 to-transparent border border-[#D4AF37]/30 rounded-2xl p-6 sm:p-8 flex items-center justify-between">
